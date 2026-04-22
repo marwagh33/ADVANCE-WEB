@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Pizza Order Form</title>
+
+<style>
+
+form {
+    width: 730px;
+    margin: 15px auto;
+    background: lightgrey;
+    border: 2px grey;
+    padding: 14px;
+}
+
+h2 {
+    text-align: center;
+}
+
+fieldset {
+    margin-bottom: 12px;
+    border: 1px solid gray;
+}
+table {
+    width: 100%;
+}
+
+td {
+    padding: 10px;
+}
+
+select {
+    width: 90%;
+    padding: 5px;
+}
+
+textarea {
+    width: 90%;
+    padding: 5px;
+}
+
+</style>
+</head>
+
+
+
+<body>
+
+<form>
+<fieldset>
+<legend align="center">PIZZA ORDER FORM</legend>
+
+
+<fieldset>
+<legend>Delivery Address</legend>
+<table>
+
+
+<tr>
+<td>Full Name: </td>
+<td><input type="text" placeholder="Full Name"></td>
+<td>Street Address: </td>
+<td><input type="text" placeholder="Address"></td>
+</tr>
+
+
+<tr>
+<td>Phone: </td>
+<td><input type="text" placeholder="Phone"></td>
+<td>Email: </td>
+<td><input type="email" placeholder="Email"></td>
+</tr>
+
+
+<tr>
+<td>Password: </td>
+<td><input type="password" placeholder="Password"></td>
+</tr>
+</table>
+
+</fieldset>
+
+
+
+
+<fieldset>
+<legend>Payment Information</legend>
+<table>
+
+
+<tr>
+<td>Card Type: </td>
+<td>
+<select>
+<option>Visa</option>
+<option>Mastercard</option>
+<option>Discover</option>
+</select>
+</td>
+
+<td>Card Number: </td>
+<td><input type="text" placeholder="Card Number" ></td>
+</tr>
+
+
+<tr>
+<td>Name on Card: </td>
+<td><input type="text" placeholder="Name"></td>
+</tr>
+</table>
+
+</fieldset>
+
+
+
+
+<fieldset>
+<legend>Customize Your Pizza</legend>
+<table>
+
+
+<tr>
+<td>Pizza size: </td>
+<td>
+<select>
+<option name="PizzaSize" value="Large" selected>Large</option>
+<option name="PizzaSize" value="Medium">Medium</option>
+<option name="PizzaSize" value="Small">Small</option>
+</select>
+</td>
+
+<td>Quantity: </td>
+<td><input type="number" name="quantity"></td>
+</tr>
+
+
+
+<tr>
+<td>Spices:</td>
+<td colspan="4">
+Black pepper <input type="checkbox" name="spices" value="blackpepper">
+Bell peppers <input type="checkbox" name="spices" value="bellpeppers">
+mayonnaise <input type="checkbox" name="spices" value="mayonnaise">
+</td>
+</tr>
+
+
+
+<tr>
+<td>Other Requirements: </td>
+
+<td><textarea cols="13" rows="2" placeholder="Any Other Requirements"></textarea></td>
+<td>Meat:</td>
+
+<td>
+Fish <input type="radio" name="meat" value="fish">
+Cow <input type="radio" name="meat" value="cow">
+Chicken <input type="radio" name="meat" value="chicken">
+</td>
+</tr>
+</table>
+</fieldset>
+
+
+
+<input type="reset" value="Clear Order">
+<input type="submit" value="Place Order">
+
+</fieldset>
+
+</form>
+</body>
+</html>

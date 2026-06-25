@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Question 1</title>
+</head>
+<body>
+<p><b>What is your name ?</b></p>
+<input type="text" id="username" placeholder="Enter your name">
+<button onclick="welcome()">Submit</button>
+
+
+<p id="message"></p>
+
+<script>
+function welcome() {
+    let name = document.getElementById("username").value;
+
+    if (name.length <= 3) {
+        alert("Name must be more than 3 characters.");
+        return;
+    }
+
+    document.getElementById("message").innerHTML =
+        "Welcome to the site " + name;
+}
+</script>
+
+</body>
+</html>

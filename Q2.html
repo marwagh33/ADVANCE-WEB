@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Question 2</title>
+</head>
+
+<body>
+<label for="num1">1st Number : </label>
+<input type="number" id="num1"><br><br>
+
+<label for="num2">2nd Number :</label>
+<input type="number" id="num2"><br><br>
+
+<button onclick="multiply()">Multiply</button>
+<button onclick="divide()">Divide</button>
+
+<p id="result"></p>
+
+<script>
+function multiply() {
+    let n1 = Number(document.getElementById("num1").value);
+    let n2 = Number(document.getElementById("num2").value);
+
+    document.getElementById("result").innerHTML =
+        "The Result Is : <br> " + (n1 * n2);
+}
+
+function divide() {
+    let n1 = Number(document.getElementById("num1").value);
+    let n2 = Number(document.getElementById("num2").value);
+
+    document.getElementById("result").innerHTML =
+        "The Result Is : <br> " + (n1 / n2);
+}
+</script>
+
+</body>
+</html>

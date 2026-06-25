@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Question 4</title>
+</head>
+<style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: white;
+            margin: 20px;
+        }
+
+        .container {
+            background-color: lightgrey;
+            padding: 20px;
+            border: 3px solid #999;
+            font-size: 14px;
+            width: 600px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            margin-bottom: 10px;
+        }
+
+        .label {
+    
+            font-size: 16px;
+            font-weight: bold;
+        }
+
+        .row {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+        }
+
+        .column {
+            width: 30%;
+            text-align: center;
+        }
+
+        input[type="number"] {
+            width: 90%;
+            padding: 10px;
+            font-size: 18px;
+            border: 1px solid #444242;
+        }
+        
+        input[type="text"] {
+            width: 90%;
+            padding: 10px;
+            font-size: 18px;
+            border: 1px solid #444242;
+        }
+
+        .buttons {
+            margin-top: 20px;
+        }
+
+        button {
+            padding: 10px 15px;
+            font-size: 14px;
+            margin-right: 10px;
+            background-color: #b8b3b3;
+        }
+
+        hr {
+            margin: 30px 0;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <h1>Input Section</h1>
+
+    <p>
+        Enter a number in each of the boxes below and then click one of the buttons below to either sort
+        the numbers into ascending order, or descending order.The sorted numbers will be placed in the 
+        output section.
+    </p>
+
+    <div class="row">
+        <div class="column">
+            <label class="label">A</label><br><br>
+            <input type="number" id="num1">
+        </div>
+
+        <div class="column">
+            <label class="label">B</label><br><br>
+            <input type="number" id="num2">
+        </div>
+
+        <div class="column">
+            <label class="label">C</label><br><br>
+            <input type="number" id="num3">
+        </div>
+    </div>
+
+    <div class="buttons">
+        <button onclick="sortAscending()">Sort in Ascending Order</button>
+        <button onclick="sortDescending()">Sort in Descending Order</button>
+    </div>
+
+    <hr>
+
+    <h1>Output Section</h1>
+
+    <p>
+        Once you click on one of the buttons, the numbers in boxes A, B, and C will be sorted 
+        accordingly. The sorted numbers will then be placed in these boxes.
+    </p>
+
+    <div class="row">
+        <div class="column">
+            <input type="text" id="output1" readonly>
+        </div>
+
+        <div class="column">
+            <input type="text" id="output2" readonly>
+        </div>
+
+        <div class="column">
+            <input type="text" id="output3" readonly>
+        </div>
+    </div>
+
+</div>
+
+<script>
+    function getNumbers() {
+        let numbers = [
+            Number(document.getElementById("num1").value),
+            Number(document.getElementById("num2").value),
+            Number(document.getElementById("num3").value)
+        ];
+
+        return numbers;
+    }
+
+    function displayNumbers(numbers) {
+        document.getElementById("output1").value = numbers[0];
+        document.getElementById("output2").value = numbers[1];
+        document.getElementById("output3").value = numbers[2];
+    }
+
+    function sortAscending() {
+        let numbers = getNumbers();
+        numbers.sort((a, b) => a - b);
+        displayNumbers(numbers);
+    }
+
+    function sortDescending() {
+        let numbers = getNumbers();
+        numbers.sort((a, b) => b - a);
+        displayNumbers(numbers);
+    }
+</script>
+
+</body>
+</html>

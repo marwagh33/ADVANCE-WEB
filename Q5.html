@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Question 5</title>
+</head>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background-color: white;
+        margin: 0;
+        padding: 0;
+    }
+
+    .container {
+        max-width: 600px;
+        margin: 50px auto;
+        background-color:  #dcdcdc;
+        padding: 20px;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .form-group {
+        margin-bottom: 15px;
+        background-color:  #dcdcdc;
+    }
+
+    label {
+        display: block;
+        margin-top: 20px;
+        font-size: 12px;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    textarea {
+        width: 97%;
+        padding: 10px;
+        border: 2px solid darkgray;
+        border-radius: 4px;
+    }
+
+    button {
+        padding: 15px 15px;
+        background-color: #000000;
+        color: #fff;
+        cursor: pointer;
+        width: 100%;
+        font-size: 18px;
+        border-radius: 13px;
+    }
+
+    .h2{
+        color: black;
+        font-size: 30px;
+        font-weight: bold;
+        font-family: Arial, sans-serif;
+    }
+
+</style>
+<body>
+    <div class="container">
+        <h2 class="h2">Send Message</h2>
+    <form id="myForm">
+        <div class="form-group">
+        <label for="name">Name:</label>
+        <input type="text" id="name" placeholder="Laurence Svekis">
+
+        <label for="email">Email:</label>
+        <input type="email" id="email" placeholder="gappscourses+100@gmail.com">
+
+        <label for="message">Message:</label>
+        <textarea id="message" placeholder="Hello World"></textarea>
+
+        <button type="submit">Send Message</button>
+        </div>
+    </form>
+</div>
+<script>
+document.getElementById("myForm")
+.addEventListener("submit", submitter);
+
+function submitter(e) {
+    e.preventDefault();
+
+    let name = document.getElementById("name").value;
+    let email = document.getElementById("email").value;
+    let message = document.getElementById("message").value;
+
+    let errors = "";
+
+    if(name === "") errors += "Name required<br>";
+    if(email === "") errors += "Email required<br>";
+    if(message === "") errors += "Message required<br>";
+
+    if(errors !== "") {
+        let div = document.createElement("div");
+        div.innerHTML = errors;
+        document.body.appendChild(div);
+
+        setTimeout(() => {
+            div.remove();
+        }, 3000);
+        return;
+    }
+
+    let data = {
+        name: name,
+        email: email,
+        message: message
+    };
+
+    console.log(data);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Question 9</title>
+</head>
+
+    <style>
+        body{
+            font-family: 'Times New Roman', Times, serif;
+            font-size: small;
+            background-color:#e6e6e6;
+        }
+
+        .container{
+            width:50%;
+            margin:30px auto;
+            border:1px solid #999;
+            padding:10px;
+            background:#ddd;
+        }
+
+        .title{
+            text-align:center;
+            margin-top:-10px;
+            margin-bottom:10px;
+            font-weight:bold;
+        }
+
+        fieldset{
+            margin-bottom:7px;
+            border:1px solid #999;
+        }
+
+        legend{
+            font-weight:bold;
+        }
+
+        table{
+            width:97%;
+            height: 50%;
+        }
+
+        td{
+            padding:3px;
+        }
+
+        input[type=text],
+        input[type=password],
+        input[type=email],
+        select,
+        textarea{
+            width:90%;
+            padding:2px;
+        }
+
+        textarea{
+            resize:none;
+        }
+
+        .btn{
+            padding:5px 15px;
+            margin-right:10px;
+        }
+    </style>
+
+    <script>
+        function validateForm() {
+
+            let fullName = document.getElementById("fullName").value.trim();
+            let address = document.getElementById("address").value.trim();
+            let phone = document.getElementById("phone").value.trim();
+            let email = document.getElementById("email").value.trim();
+            let password = document.getElementById("password").value.trim();
+
+            let cardType = document.getElementById("cardType").value;
+            let cardNumber = document.getElementById("cardNumber").value.trim();
+            let cardName = document.getElementById("cardName").value.trim();
+
+            let pizzaSize = document.getElementById("pizzaSize").value;
+            let quantity = document.getElementById("quantity").value.trim();
+
+            if (fullName === "") {
+                alert("Please enter your Full Name");
+                return false;
+            }
+
+            if (address === "") {
+                alert("Please enter your Street Address");
+                return false;
+            }
+
+            let phonePattern = /^[0-9]{10}$/;
+            if (!phonePattern.test(phone)) {
+                alert("Phone number must contain exactly 10 digits");
+                return false;
+            }
+
+            let emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailPattern.test(email)) {
+                alert("Please enter a valid Email Address");
+                return false;
+            }
+
+            if (password.length < 5 || password.length > 15) {
+                alert("Password must be between 5 and 15 characters");
+                return false;
+            }
+
+            if (cardType === "") {
+                alert("Please select Card Type");
+                return false;
+            }
+
+            if (cardNumber === "") {
+                alert("Please enter Card Number");
+                return false;
+            }
+
+            if (cardName === "") {
+                alert("Please enter Name on Card");
+                return false;
+            }
+
+            let spices = document.querySelectorAll('input[name="spice"]:checked');
+            if (spices.length === 0) {
+                alert("Please select at least one spice");
+                return false;
+            }
+
+            if (pizzaSize === "") {
+                alert("Please select Pizza Size");
+                return false;
+            }
+
+            if (quantity === "") {
+                alert("Please enter Pizza Quantity");
+                return false;
+            }
+
+            let meat = document.querySelector('input[name="meat"]:checked');
+            if (!meat) {
+                alert("Please select one meat option");
+                return false;
+            }
+
+            alert("Pizza Order Submitted Successfully!");
+            return true;
+        }
+    </script>
+
+</head>
+<body>
+
+<div class="container">
+
+    <div class="title">PIZZA ORDER FORM</div>
+
+    <form onsubmit="return validateForm()">
+
+        <fieldset>
+            <legend>Delivery Address</legend>
+
+            <table>
+                <tr>
+                    <td><b>Full Name:</b></td>
+                    <td>
+                        <input type="text" id="fullName" placeholder="Full Name">
+                    </td>
+
+                    <td><b>Street Address:</b></td>
+                    <td>
+                        <input type="text" id="address" placeholder="Address">
+                    </td>
+                </tr>
+
+                <tr>
+                    <td><b>Phone:</b></td>
+                    <td>
+                        <input type="text" id="phone" placeholder="Phone">
+                    </td>
+
+                    <td><b>Email:</b></td>
+                    <td>
+                        <input type="email" id="email" placeholder="Email">
+                    </td>
+                </tr>
+
+                <tr>
+                    <td><b>Password</b></td>
+                    <td>
+                        <input type="password" id="password" placeholder="Password">
+                    </td>
+                </tr>
+            </table>
+        </fieldset>
+
+        <fieldset>
+            <legend>Payment Information</legend>
+
+            <table>
+                <tr>
+                    <td><b>Card Type:</b></td>
+                    <td>
+                        <select id="cardType">
+                            <option selected>Visa</option>
+                            <option>Master Card</option>
+                            <option>American Express</option>
+                        </select>
+                    </td>
+
+                    <td><b>Card Number:</b></td>
+                    <td>
+                        <input type="text" id="cardNumber" placeholder="Card Number">
+                    </td>
+                </tr>
+
+                <tr>
+                    <td><b>Name on Card</b></td>
+                    <td>
+                        <input type="text" id="cardName" placeholder="Name">
+                    </td>
+                </tr>
+            </table>
+        </fieldset>
+
+        <fieldset>
+            <legend>Customize Your Pizza</legend>
+
+            <table>
+
+                <tr>
+                    <td><b>Pizza size :</b></td>
+                    <td>
+                        <select id="pizzaSize">
+                            <option>Small</option>
+                            <option>Medium</option>
+                            <option selected>Large</option>
+                        </select>
+                    </td>
+
+                    <td><b>Quantity:</b></td>
+                    <td>
+                        <input type="text" id="quantity">
+                    </td>
+                </tr>
+
+                <tr>
+                    <td><b>Spices :</b></td>
+                    <td colspan="3">
+                        Black pepper
+                        <input type="checkbox" name="spice">
+
+                        Bell peppers
+                        <input type="checkbox" name="spice">
+
+                        mayonnaise
+                        <input type="checkbox" name="spice">
+                    </td>
+                </tr>
+
+                <tr>
+                    <td><b>Other Requirements:</b></td>
+                    <td>
+                        <textarea rows="3" cols="10"
+                            placeholder="Any other Requirements"></textarea>
+                    </td>
+
+                    <td colspan="3">
+                        <b>Meat</b>
+
+                        Fish
+                        <input type="radio" name="meat">
+
+                        Cow
+                        <input type="radio" name="meat">
+
+                        Chicken
+                        <input type="radio" name="meat">
+                    </td>
+                </tr>
+
+            </table>
+        </fieldset>
+
+        <input type="reset" value="Clear Order" class="btn">
+        <input type="submit" value="Place Order" class="btn">
+
+    </form>
+
+</div>
+
+</body>
+</html>
